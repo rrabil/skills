@@ -4,8 +4,8 @@ Each plugin has its own version. The versions follow [SemVer](https://semver.org
 
 ## docs 0.3.0 (2026-12-13)
 
-- Add three unchanged copies of skills from GitBook (MIT): prerequisite-gap-checker, ai-readiness, and release-notes-writer.
-- Change the rule for skills from other repos. The library can now keep an unchanged copy, with credit and the license notice.
+- Add prerequisite-gap-checker and ai-readiness, adapted from GitBook (MIT). Both are edited to Simplified Technical English. ai-readiness checks page content only, so check A-10 (site navigation) is removed.
+- Change the rule for skills from other repos. The library can keep a skill from another repo with small edits, credit, and the license notice.
 
 ## docs 0.2.0 (2026-12-13)
 
