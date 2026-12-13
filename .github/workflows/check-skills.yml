@@ -1,0 +1,41 @@
+# Checks every pull request against the rules in AGENTS.md.
+name: Check skills
+
+on:
+  pull_request:
+  push:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+env:
+  VALE_VERSION: "3.17.1"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Skill rules
+        run: |
+          pip install pyyaml
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            python3 scripts/check_skills.py --base "origin/${{ github.base_ref }}"
+          else
+            python3 scripts/check_skills.py
+          fi
+      - name: Plugin files
+        run: |
+          npm install -g @anthropic-ai/claude-code
+          claude plugin validate .
+      - name: Vale
+        run: |
+          curl -sSL "https://github.com/vale-cli/vale/releases/download/v${VALE_VERSION}/vale_${VALE_VERSION}_Linux_64-bit.tar.gz" | tar -xz -C /usr/local/bin vale
+          vale sync
+          vale --minAlertLevel=error README.md AGENTS.md CHANGELOG.md ARCHIVE.md skills

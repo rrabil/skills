@@ -1,0 +1,4 @@
+# Vale downloads the Google style package here (vale sync).
+styles/*
+!styles/config/
+__pycache__/
