@@ -1,6 +1,6 @@
 # License
 
-This skill is adapted from `prerequisite-gap-checker` from [GitbookIO/docs-skills](https://github.com/GitbookIO/docs-skills/tree/23a86ec1fbd6a2b5e0ed6fcc66c362a0f0e63465/skills/prerequisite-gap-checker), commit `23a86ec`. The steps are edited to Simplified Technical English.
+This skill is adapted from `prerequisite-gap-checker` from [GitbookIO/docs-skills](https://github.com/GitbookIO/docs-skills/tree/23a86ec1fbd6a2b5e0ed6fcc66c362a0f0e63465/skills/prerequisite-gap-checker), commit `23a86ec`. The text is GitBook's own. The only change is the `sources` field in the frontmatter.
 
 ```text
 MIT License

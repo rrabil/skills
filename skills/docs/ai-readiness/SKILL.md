@@ -1,44 +1,49 @@
 ---
 name: ai-readiness
-description: "Check or fix the content of documentation pages so that AI assistants, Ask AI, RAG pipelines, and other LLM retrieval systems can find, chunk, and quote them correctly. Use when a writer asks if docs are AI-ready or LLM-ready, asks how pages will chunk for retrieval, or wants pages checked or fixed for AI assistants. Runs checks A-1 to A-9 (description, opening paragraph, headings, empty sections, section length, tables, values in images, leading pronouns, and link text). Reports a pass or a fail for each page, with the line that fails."
+description: "Check or fix documentation pages for AI readability, so AI assistants, Ask AI, RAG pipelines, and other LLM retrieval systems can retrieve, chunk, and quote them accurately. Use when a writer asks whether docs are AI-ready or LLM-ready, how pages will chunk for retrieval, or to audit or fix pages for AI assistants. Also use to write or improve a page title, opening paragraph, or frontmatter description. Runs checks A-1 to A-10 (description, opening paragraph, headings, empty sections, section length, tables, values in images, leading pronouns, link text, title) and reports a pass or fail per page with the offending line."
 sources:
   - https://github.com/GitbookIO/docs-skills/blob/23a86ec1fbd6a2b5e0ed6fcc66c362a0f0e63465/skills/ai-readiness/SKILL.md
+  - https://github.com/elastic/elastic-docs-skills/blob/5c7d67839a05d372525db6a282e4b9ef27c38383/skills/authoring/docs-page-opening-optimizer/SKILL.md
+  - https://github.com/elastic/elastic-docs-skills/blob/5c7d67839a05d372525db6a282e4b9ef27c38383/skills/authoring/docs-frontmatter-description/SKILL.md
 ---
 
 # AI readability check
 
-AI assistants answer questions from chunks of a documentation page, not from the full page. A page is AI-readable when:
+AI assistants answer questions from documentation by retrieving chunks of a page, not the whole page. A page is AI-readable when every chunk can stand on its own, the page says what it is about in the first lines, and the facts an agent needs are stated as plain, quotable sentences.
 
-- Each chunk has the meaning that it needs without its neighbors.
-- The first lines tell what the page is about.
-- The facts that an agent needs are plain sentences that it can quote.
+## Page types
 
-This skill checks the content of each page. It does not check site-level items, for example `llms.txt`, Markdown copies of pages, or site navigation. Other tools check those items.
+This check covers page content only. Site-level items such as `llms.txt`, Markdown copies of pages, and navigation are out of scope.
+
+Identify each page's type first. It sets the pattern for the title (A-10), the description (A-1), and the opening paragraph (A-2).
+
+| Type | Title pattern | Description starts with | Opening paragraph |
+|------|---------------|-------------------------|-------------------|
+| Tutorial | "Get started with [feature]" | "Step-by-step tutorial for..." | What the feature is, how it works, and what the tutorial covers |
+| How-to | "Configure [feature]", "Troubleshoot [problem]" | The action, such as "Add filter controls to dashboards..." | What the feature is, what it does, and why it helps |
+| Reference | "[Feature] settings", "[API] reference" | A sentence that works in the word "reference" | What the subject is and what it is for |
+| Explanation | "How [feature] works" | What the feature does and its value | The context and the concepts covered |
+| Overview | Feature name only | What the feature does and its value | What the feature is, its value, and key capabilities |
 
 ## Checks
 
-Do each check on each page that you get. Report a pass or a fail. For a fail, give the line that fails.
+Run each check against every page you are given. Report a pass or a fail with the line that fails.
 
-| ID | Check | Why it is important |
-|----|-------|---------------------|
-| A-1 | The frontmatter has a description of 50 to 160 characters. The description tells what the page covers. | Search results and some retrieval systems use the description as a summary of the page. An empty description fails. A description such as "Mock page for..." fails. |
-| A-2 | The first paragraph after the title tells what the page is and who it is for. It has a maximum of two sentences. | Retrieval systems select the first chunk most often. |
-| A-3 | Each heading is specific enough to understand without its context. "Overview" or "Details" fails. "Availability profile settings" passes. | Each heading becomes the title of a chunk. |
-| A-4 | No heading comes directly after a different heading. | An empty section makes an empty chunk. |
-| A-5 | Each section has approximately 40 to 300 words. | A very short section loses its context. A very long section can split in the middle of an idea. Use the range as an approximate target. |
-| A-6 | Each table has a header row and no empty cells. A cell with no value says "None". | Agents read tables one row at a time. They drop rows that have gaps. |
-| A-7 | Technical values (field names, paths, limits, and defaults) are literal text in prose or in tables, not only in images. | Most retrieval systems cannot read images. |
-| A-8 | No paragraph starts with a pronoun, for example "It", "This", or "They". Replace the pronoun with the noun that it refers to. | When a chunk starts with "This", the chunk has no subject. |
-| A-9 | Link text names the destination. "See below" or "here" fails. | Agents cannot follow "below". |
+| ID | Check | Why it matters |
+|----|-------|----------------|
+| A-1 | Frontmatter has a description of 50 to 160 characters that states what the page covers. It is one or two complete sentences, unique to the page, and follows the pattern for the page type. It has no label prefix ("Tutorial - ..."), no "you can" or "this page explains", and no version numbers. | Search results and some retrieval systems use the description to summarize the page. "Mock page for..." or an empty description fails. |
+| A-2 | The first paragraph after the title answers "what is this and who is it for" in two sentences or fewer. It does not repeat the description, uses complete sentences, and spells out acronyms on first use. | The opening chunk is the one most often retrieved. |
+| A-3 | Every heading is specific enough to be understood out of context. "Overview" or "Details" fails; "Availability profile settings" passes. | Headings become chunk titles. |
+| A-4 | No heading is immediately followed by another heading. | Empty sections produce empty chunks. |
+| A-5 | Each section is between roughly 40 and 300 words. | Very short sections lose context, and very long ones are more likely to be split mid-thought. Treat the range as a rough target. |
+| A-6 | Tables have a header row and no empty cells; a cell that would be empty says "None". | Agents read tables row by row and drop rows with gaps. |
+| A-7 | Technical values (field names, paths, limits, defaults) appear in prose or tables as literal text, not only in images. | Images are invisible to most retrieval. |
+| A-8 | Pronouns at the start of a paragraph ("It", "This", "They") are replaced with the noun they refer to. | A chunk that starts with "This" has no subject once cut from its neighbor. |
+| A-9 | Link text names the destination. "See below" or "here" fails. | Agents cannot follow "below." |
+| A-10 | The H1 title is specific and unique in the docs set, and names the feature and its context, for example "Configure data views in Kibana". It follows the pattern for the page type. | Search results and chunk titles use the page title. |
 
 ## How to report
 
-Make one table for each page. For each check, give the ID, pass or fail, and the line that fails. Then list the fixes in order of impact:
+Produce one table per page with the ID, pass or fail, and the offending line for each fail. Then list the fixes in order of impact: A-1, A-2, and A-10 first, then A-3 and A-8, then the rest. If asked to fix, apply only the failing items and leave passing text alone. Read the frontmatter and the first 30 lines before you write a title, description, or opening. Never move or rewrite warning or important notes near the top of the page. Quote a description that contains a colon. If the site has a style checker such as Vale, run it on each changed page.
 
-1. A-1 and A-2
-2. A-3 and A-8
-3. All other checks
-
-If the writer asks you to fix the pages, fix only the items that fail. Do not change text that passes.
-
-Do not change the voice of the page. Do not add marketing language. Do not invent facts for a description. Use only facts from the page body.
+Do not rewrite voice. Do not add marketing language. Do not invent facts to fill a description; derive it from the page body.

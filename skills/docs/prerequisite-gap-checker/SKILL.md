@@ -1,62 +1,50 @@
 ---
 name: prerequisite-gap-checker
-description: "Read a task page (tutorial, how-to, quickstart, or setup guide) as a reader with no prior context. List the accounts, credentials, permissions, installed tools, existing resources, and earlier steps that the page needs but does not tell the reader to set up. Use when a writer asks if a page is missing prerequisites, asks where a new user or an AI agent can get stuck, or wants a tutorial or quickstart reviewed before publishing. Reports each item as stated, linked, late, or missing."
+description: "Read a task page (tutorial, how-to, quickstart, setup guide) as a reader with no prior context and list the accounts, credentials, permissions, installed tools, existing resources, and earlier steps the page assumes but never tells the reader to set up. Use when a writer asks whether a page is missing prerequisites, what a new user or an AI agent might get stuck on, or to review a tutorial or quickstart before publishing. Reports each assumption as stated, linked, late, or missing."
 sources:
   - https://github.com/GitbookIO/docs-skills/blob/23a86ec1fbd6a2b5e0ed6fcc66c362a0f0e63465/skills/prerequisite-gap-checker/SKILL.md
 ---
 
 # Prerequisite gap checker
 
-A task page has a prerequisite gap when a step needs something that the page does not mention. The step can need a thing that the reader has, or an action that the reader did before. Writers often do not see these gaps, because they already have the setup. Models also miss them. A model fills the gap with background knowledge and does not see that the page left it out. This check lists each assumption first. Then it judges each one.
+A task page has a prerequisite gap when a step only works if the reader already has something, or has already done something, that the page never mentions. Writers rarely see these gaps because they already have the setup. Models miss them for the same reason: they fill the gap from background knowledge without noticing it was missing. This check works by listing the assumptions explicitly before judging them.
 
 ## Read the page cold
 
-If you can start a subagent, give it only the page text and these instructions. Run the check in the subagent. If you are that subagent, or if you cannot start one, run the check yourself. Do not start another subagent.
+If you can start a subagent, give it only the page text and these instructions, and run the check there. If you are that subagent, or cannot start one, run the check yourself. Do not start another subagent.
 
-A subagent does not see other docs. But it is the same model, and it knows how similar products usually work. So each flag needs evidence on the page. Flag an assumption only when the page shows that a step needs it. The evidence can be:
-
-- A command that the step runs
-- A value or a variable that the step uses
-- A resource that the step acts on
-- A requirement that the page mentions in any location
-
-If the page shows the need and does not supply it, flag it. Flag it even if you can guess the answer. Some needs come only from your knowledge of similar tools, for example a role, a plan, network access, or a token scope. If the page does not mention the need, do not flag it.
+A subagent keeps other docs out, but it is the same model and still knows how similar products usually work. So every flag needs evidence on the page. Flag an assumption only when the page shows that a step needs it: a command the step runs, a value or variable it uses, a resource it acts on, or a requirement the page mentions anywhere. If the page shows the need and never provides it, flag it, even if you could guess the answer. If the need comes only from what you know about similar tools, such as a role, a plan, network access, or a token scope the page never mentions, do not flag it.
 
 ## Steps
 
-1. **Find the task and the end state.** Write one sentence that tells what the reader has at the end.
-2. **List the assumed state for each step.** For each step, find what must be true before the step can work. Examine these categories:
-   - Accounts and access: a sign-up, an organization, or an invite
-   - Credentials: API keys, tokens, or passwords, and where to get them
-   - Permissions and plan: a role, an admin right, a paid plan, or a feature flag. Flag these only when the page mentions one.
-   - Installed tools: a CLI, a runtime, or a package, and the version if it is important
-   - Environment: environment variables, the working directory, or configuration files
-   - Existing resources: a project, repo, space, database, or record that the step acts on
-   - Earlier steps: actions on a different page, or values from an earlier step
+1. **Find the task and the end state.** Write one sentence: what the reader should have when they finish.
+2. **List assumed state for each step.** For every step, ask what must already be true for the step to work. Check these categories:
+   - Accounts and access: a sign-up, an organization, an invite
+   - Credentials: API keys, tokens, passwords, and where to get them
+   - Permissions and plan: a role, an admin right, a paid plan or feature flag, only when the page mentions one
+   - Installed tools: a CLI, a runtime, a package, and the version if it matters
+   - Environment: environment variables, working directory, config files
+   - Existing resources: a project, repo, space, database, or record the step acts on
+   - Earlier steps: things done on another page, or values from an earlier step
 3. **Classify each item.**
-   - **Stated:** The page tells the reader to have it or do it before the step that needs it.
-   - **Linked:** The page links to the location that covers it, before the step that needs it.
-   - **Late:** The page mentions it, but only after the step that needs it.
-   - **Missing:** The page does not mention it.
+   - **Stated:** the page says to have or do it before the step that needs it
+   - **Linked:** the page links to where it is covered, before the step that needs it
+   - **Late:** the page mentions it, but only after the step that needs it
+   - **Missing:** the page never mentions it
 4. **Rate each Late or Missing item.**
-   - **Blocks:** The step fails, or the reader cannot start it, without the item.
-   - **Slows:** The reader can probably find the answer, but must stop and search.
-5. **Remove noise.**
-   - Do not flag general computer skills, for example a terminal, a browser, or a text editor.
-   - Do not flag items that an audience statement on the page covers, for example "This guide assumes you know Git."
-   - If the introduction says that the reader has an item, count it as Stated. An example is "connect your site to a repo on GitHub."
-   - Do not flag problems of wording or clarity. Examples are example values that must be placeholders, terms with no explanation, or unclear UI locations. These are not prerequisites.
-   - Keep one item for each assumption, even if many steps need it.
+   - **Blocks:** the step fails or cannot be started without it
+   - **Slows:** the reader can probably work it out, but has to stop and search
+5. **Drop noise.** Do not flag general computer skills (using a terminal, a browser, a text editor). Do not flag anything covered by an audience statement on the page, such as "This guide assumes you know Git." Count an item as Stated when the intro says the reader has it, such as "connect your site to a repo on GitHub." Do not flag wording or clarity problems, such as example values that should be placeholders, unexplained terms, or vague UI locations; those are not prerequisites. Keep one item per assumption, even if several steps need it.
 
 ## How to report
 
-Start with the end-state sentence. Then give one table of all Late and Missing items. Put the Blocks items first.
+Start with the end-state sentence. Then give one table of every Late or Missing item, Blocks first:
 
 | Step | Assumes | Status | Impact | Suggested fix |
 |------|---------|--------|--------|---------------|
 
-After the table, list each Stated and Linked item on one line. The writer can then see what the check examined.
+After the table, list Stated and Linked items in one line each, so the writer can see what the check considered.
 
-If the writer asks you to fix the page, add or update a Prerequisites section before the first step. Move the Late items into that section. Do not invent specific values, for example a role name, a plan tier, or a version number. If the page does not give the value, write "[writer to confirm]".
+If asked to fix the page, add or update a Prerequisites section before the first step, and move Late items there. Do not invent specifics such as a role name, a plan tier, or a version number. Write "[writer to confirm]" where the page does not give the value.
 
-This check flags too many items more often than it misses items. Present the results as possible problems for a reader. Let the writer decide which results are important.
+This check over-flags more than it misses. Present the results as things a reader might trip on, and let the writer decide which ones matter.
