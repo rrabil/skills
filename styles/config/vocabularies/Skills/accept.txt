@@ -1,0 +1,17 @@
+(?i)de-slop
+(?i)skills?
+[Mm]arketplace
+npx
+SemVer
+Vale
+repo
+frontmatter
+Rabil
+repos
+Cowork
+Pocock
+dev
+(?i)chatbot
+transformative
+unslop
+pstack
