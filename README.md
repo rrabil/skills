@@ -10,7 +10,7 @@ The skills are in two groups. Install only the group that you need.
 
 | Plugin | Version | What it holds |
 |---|---|---|
-| `docs` | 0.5.0 | Skills that write, edit, and review documentation |
+| `docs` | 0.3.0 | Skills that write, edit, and review documentation |
 | `dev` | 0.2.0 | Skills that help build and check code projects |
 
 ## Skills

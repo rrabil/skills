@@ -10,7 +10,7 @@
     {
       "name": "docs",
       "source": "./",
-      "version": "0.5.0",
+      "version": "0.3.0",
       "description": "Skills that write, edit, and review documentation.",
       "category": "documentation",
       "license": "MIT",
