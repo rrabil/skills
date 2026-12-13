@@ -2,6 +2,10 @@
 
 Each plugin has its own version. The versions follow [SemVer](https://semver.org/).
 
+## docs 0.5.0 (2026-12-13)
+
+- Add docs-review. It reviews pages, branches, pull requests, or drafts, and gives one report with a pass, comment, or fix verdict. It merges ideas from five Elastic skills (Apache 2.0) with the review steps of portfolio-page-review.
+
 ## docs 0.4.0 (2026-12-13)
 
 - Add release-notes-writer from GitBook (MIT), in GitBook's own wording. It runs only when you call it by name.
