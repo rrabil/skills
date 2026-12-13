@@ -17,3 +17,6 @@ unslop
 pstack
 Kibana
 config
+Jira
+serializer
+outros

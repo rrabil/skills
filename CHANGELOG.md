@@ -2,6 +2,10 @@
 
 Each plugin has its own version. The versions follow [SemVer](https://semver.org/).
 
+## docs 0.4.0 (2026-12-13)
+
+- Add release-notes-writer from GitBook (MIT), in GitBook's own wording. It runs only when you call it by name.
+
 ## docs 0.3.0 (2026-12-13)
 
 - Add prerequisite-gap-checker and ai-readiness from GitBook (MIT), in GitBook's own wording. ai-readiness checks page content only, so GitBook's site navigation check is removed.
