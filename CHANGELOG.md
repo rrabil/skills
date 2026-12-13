@@ -2,6 +2,10 @@
 
 Each plugin has its own version. The versions follow [SemVer](https://semver.org/).
 
+## dev 0.2.0 (2026-12-13)
+
+- Add precheck. It reads a repo's CI workflows and runs the same checks on the local computer before a push. It replaces portfolio-precheck, and it works in any repo.
+
 ## docs 0.5.0 (2026-12-13)
 
 - Add docs-review. It reviews pages, branches, pull requests, or drafts, and gives one report with a pass, comment, or fix verdict. It merges ideas from five Elastic skills (Apache 2.0) with the review steps of portfolio-page-review.

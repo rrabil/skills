@@ -20,4 +20,4 @@ config
 Jira
 serializer
 outros
-precheck
+[Pp]recheck
