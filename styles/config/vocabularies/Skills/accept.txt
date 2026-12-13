@@ -5,7 +5,7 @@ npx
 SemVer
 Vale
 repo
-frontmatter
+[Ff]rontmatter
 Rabil
 repos
 Cowork
@@ -15,3 +15,7 @@ dev
 transformative
 unslop
 pstack
+config
+Jira
+serializer
+outros

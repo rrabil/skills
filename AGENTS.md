@@ -34,7 +34,9 @@ These rules keep each skill portable to other agents and ready to serve over MCP
    - MAJOR (1.1.0 to 2.0.0): a removed or renamed skill, or a skill that works in a different way.
 3. Add a `CHANGELOG.md` entry with the plugin name and the new version.
 4. To remove a skill, delete its folder and add a row to `ARCHIVE.md`.
-5. Do not copy skills from other people's repos into this library. Copy one only if you change it so much that it is a new skill. Then credit the source in `sources` and keep the source's license notice in the skill folder.
+5. You can add a skill from another person's repo in one of two ways. In both ways, the license must let you copy it (for example, MIT), you credit the source in `sources`, and you keep the source's license notice in the skill folder.
+   - **Unchanged copy.** Copy the skill as it is. Add only the `sources` field, with a link to the exact commit. Rule 7 does not apply to an unchanged copy. To get a new upstream version, copy the file again and change the commit in `sources`.
+   - **New skill.** Change the skill so much that it is a new skill. Then all the rules for a skill apply.
 
 ## Run the checks
 
