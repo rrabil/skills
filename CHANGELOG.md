@@ -2,6 +2,15 @@
 
 Each plugin has its own version. The versions follow [SemVer](https://semver.org/).
 
+## docs 0.3.0 and dev 0.2.0 (2026-12-13)
+
+- docs: Add prerequisite-gap-checker and ai-readiness from GitBook (MIT), in GitBook's own wording. ai-readiness checks page content only, so GitBook's site navigation check is removed. It also gets the title, opening paragraph, and description rules from two Elastic skills (Apache 2.0), with a new title check.
+- docs: Add release-notes-writer from GitBook (MIT), in GitBook's own wording. It runs only when you call it by name.
+- docs: Add docs-review. It reviews pages, branches, pull requests, or drafts, and gives one report with a pass, comment, or fix verdict. It merges ideas from four Elastic skills (Apache 2.0) with the review steps of portfolio-page-review.
+- docs: Add docs-validate-code-samples and docs-redirects from Elastic (Apache 2.0), in Elastic's own wording. They are written for Elastic's docs tool, so adapt them before you use them on a different site tool. Both run only when you call them by name.
+- dev: Add precheck. It reads a repo's CI workflows and runs the same checks on the local computer before a push. It replaces portfolio-precheck, and it works in any repo.
+- Change the rule for skills from other repos. The library can keep a skill from another repo in its own wording, with small edits, credit, and the license notice.
+
 ## docs 0.2.0 (2026-12-13)
 
 - Add de-slop. It edits drafts so that they sound human, or finds AI-slop patterns without a rewrite. New: an STE mode for technical docs, and "Do not change" rules from the GitBook humanizer skill.
