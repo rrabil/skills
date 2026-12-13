@@ -10,12 +10,14 @@
     {
       "name": "docs",
       "source": "./",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "description": "Skills that write, edit, and review documentation.",
       "category": "documentation",
       "license": "MIT",
       "repository": "https://github.com/rrabil/skills",
-      "skills": ["./skills/docs"]
+      "skills": [
+        "./skills/docs"
+      ]
     },
     {
       "name": "dev",
@@ -25,7 +27,9 @@
       "category": "development",
       "license": "MIT",
       "repository": "https://github.com/rrabil/skills",
-      "skills": ["./skills/dev"]
+      "skills": [
+        "./skills/dev"
+      ]
     }
   ]
 }
