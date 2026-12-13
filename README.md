@@ -10,12 +10,14 @@ The skills are in two groups. Install only the group that you need.
 
 | Plugin | Version | What it holds |
 |---|---|---|
-| `docs` | 0.1.0 | Skills that write, edit, and review documentation |
+| `docs` | 0.2.0 | Skills that write, edit, and review documentation |
 | `dev` | 0.1.0 | Skills that help build and check code projects |
 
 ## Skills
 
-No skills yet. The first skills come in the next versions.
+| Skill | Plugin | What it does |
+|---|---|---|
+| [de-slop](skills/docs/de-slop/SKILL.md) | `docs` | Edits a draft so that it sounds human, or finds AI-slop patterns without a rewrite. Has an STE mode for technical docs. |
 
 ## Install
 
