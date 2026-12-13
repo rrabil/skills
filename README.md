@@ -22,6 +22,8 @@ The skills are in two groups. Install only the group that you need.
 | [prerequisite-gap-checker](skills/docs/prerequisite-gap-checker/SKILL.md) | `docs` | Finds the accounts, tools, and earlier steps that a task page assumes but does not tell the reader to set up. Adapted from GitBook. |
 | [ai-readiness](skills/docs/ai-readiness/SKILL.md) | `docs` | Checks or fixes the content of pages (title, description, opening, headings, and chunks) so that AI assistants can find, split, and quote them correctly. Adapted from GitBook and Elastic. |
 | [release-notes-writer](skills/docs/release-notes-writer/SKILL.md) | `docs` | Writes user-facing release notes and changelog entries from pull requests, commits, or tickets. Runs only when you call it by name. From GitBook. |
+| [docs-validate-code-samples](skills/docs/docs-validate-code-samples/SKILL.md) | `docs` | Checks code samples in docs pages. Written for Elastic's docs tool. Runs only when you call it by name. From Elastic. |
+| [docs-redirects](skills/docs/docs-redirects/SKILL.md) | `docs` | Adds redirects when pages move, change names, or are deleted. Written for Elastic's docs tool. Runs only when you call it by name. From Elastic. |
 | [precheck](skills/dev/precheck/SKILL.md) | `dev` | Reads a repo's CI workflows and runs the same checks on your computer before you push. |
 
 ## Install

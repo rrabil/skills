@@ -21,3 +21,16 @@ Jira
 serializer
 outros
 [Pp]recheck
+[Tt]octree
+APIs
+IPs
+TLDs
+callouts?
+hostnames?
+jq
+loopback
+mispairs
+severities
+stderr
+stdout
+validator
