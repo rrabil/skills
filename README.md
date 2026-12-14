@@ -4,6 +4,8 @@ Agent skills for documentation and development work, by [Richard Rabil](https://
 
 Each skill is a folder with a `SKILL.md` file in the open [Agent Skills](https://agentskills.io/) format. You can use the skills in Claude, Codex, Cursor, Gemini CLI, and other agents that read this format.
 
+To learn where each skill lives and how projects get the skills, see [ARCHITECTURE.md](ARCHITECTURE.md).
+
 ## Plugins
 
 The skills are in two groups. Install only the group that you need.
