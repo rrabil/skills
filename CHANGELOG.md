@@ -2,6 +2,10 @@
 
 Each plugin has its own version. The versions follow [SemVer](https://semver.org/).
 
+## docs 0.4.0 (2026-12-19)
+
+- docs: Add release-notes-digest. It writes the weekly or monthly release notes entry for a repo from its change list. It batches small fixes, follows the page's format, and can backfill past releases. It uses the writing rules of release-notes-writer. It runs only when you call it by name.
+
 ## docs 0.3.0 and dev 0.2.0 (2026-12-13)
 
 - docs: Add prerequisite-gap-checker and ai-readiness from GitBook (MIT), in GitBook's own wording. ai-readiness checks page content only, so GitBook's site navigation check is removed. It also gets the title, opening paragraph, and description rules from two Elastic skills (Apache 2.0), with a new title check.
