@@ -62,17 +62,33 @@ Some pull requests carry lines that name the tool or the person who asked for th
 
 Explain these lines to the user in plain words:
 
-| Line | Who adds it | Can the user turn it off? |
+| Line | Who adds it | How the user turns it off |
 |---|---|---|
-| Co-Authored-By trailer in a commit message | Claude Code | Yes. Set `attribution` with `commit` in a Claude Code settings file. |
-| "Generated with Claude Code" line in a pull request | Claude Code | Yes. Set `attribution` with `pr` in a Claude Code settings file. |
-| "Requested by" line and a hidden attribution comment | The project platform that runs the session | Yes, on request. Ask the project to leave out the line. The project then removes it for that pull request. |
+| Co-Authored-By trailer in a commit message | Claude Code | Set `attribution` with `commit` to an empty string in a Claude Code settings file. |
+| "Generated with Claude Code" line in a pull request | Claude Code | Set `attribution` with `pr` to an empty string in a Claude Code settings file. |
+| "Requested by" line and a hidden attribution comment | The project platform that runs the session | Ask the project to leave out the line. The project then removes it for that pull request. |
+
+How to set the Claude Code lines:
+
+1. Open the settings file. For all of your projects, use `~/.claude/settings.json`. For one project, use `.claude/settings.json` in that project. For only your own copy, use `.claude/settings.local.json`.
+2. Add this block. Keep the other keys in the file.
+
+   ```json
+   {
+     "attribution": {
+       "commit": "",
+       "pr": ""
+     }
+   }
+   ```
+
+3. Save the file and start a new Claude Code session.
 
 Notes for the user:
 
-- Claude Code reads the `attribution` key from the user settings file, the project settings file, or the local settings file. The key `includeCoAuthoredBy` is old. Use `attribution` instead.
-- A setting in a file that the user shares with a team changes the lines for the whole team.
-- A line that the user turns off stays off only for the file or the session where the user set it. Check the setting again after an update.
+- The key `includeCoAuthoredBy` is deprecated. Use `attribution` instead.
+- A setting in a shared project file, `.claude/settings.json`, changes the lines for everyone who uses that project.
+- Some versions of Claude Code still add the Co-Authored-By trailer when `commit` is empty. If the trailer still appears, check the Claude Code version and report it.
 - When a user asks to remove a line from a pull request that is already open, edit the description and remove only that line. Keep the other lines.
 
 ## Step 6: Show the result
