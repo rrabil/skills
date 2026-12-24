@@ -2,6 +2,10 @@
 
 Each plugin has its own version. The versions follow [SemVer](https://semver.org/).
 
+## dev 0.3.0 (2026-12-19)
+
+- dev: Add write-pull-request. It writes a pull request title and description at a high level: what changed and why. It uses Simplified Technical English, removes common AI-slop phrasing, and explains which attribution lines the user can turn off.
+
 ## docs 0.4.0 (2026-12-19)
 
 - docs: Add release-notes-digest. It writes the weekly or monthly release notes entry for a repo from its change list. It batches small fixes, follows the page's format, and can backfill past releases. It uses the writing rules of release-notes-writer. It runs only when you call it by name.
