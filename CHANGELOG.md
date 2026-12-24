@@ -5,6 +5,7 @@ Each plugin has its own version. The versions follow [SemVer](https://semver.org
 ## dev 0.4.0 (2026-12-24)
 
 - dev: Add branch naming to write-pull-request. The skill now gives a branch a clear name, such as `docs/add-openapi-spec`, before work starts. It replaces default names that end in a random code.
+- dev: Change write-pull-request to leave out attribution lines by default, in commits, pull request descriptions, and merge messages. The setup steps now include `sessionUrl`, the setting that removes the session link.
 
 ## dev 0.3.0 (2026-12-19)
 

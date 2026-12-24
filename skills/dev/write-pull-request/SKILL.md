@@ -1,8 +1,9 @@
 ---
 name: write-pull-request
-description: "Name a git branch, and write or edit a pull request title and description, so that a reader who did not make the change knows what it is for. Use at the start of work, before you create or push a branch, and when the user asks for a branch name or a better one. Also use when the user asks to write, rewrite, clean up, or check a pull request title or description, including one that an AI tool generated, or asks how to handle attribution lines, such as the Requested by line or the Co-Authored-By trailer."
+description: "Name a git branch, and write or edit a pull request title and description, so that a reader who did not make the change knows what it is for. Use at the start of work, before you create or push a branch, and when the user asks for a branch name or a better one. Also use when the user asks to write, rewrite, clean up, or check a pull request title or description, including one that an AI tool generated, and when the user asks to remove or turn off attribution lines, such as Co-Authored-By, Claude-Session, Generated with Claude Code, or Requested by. Also use before you write a commit message, to leave those lines out."
 sources:
   - https://code.claude.com/docs/en/settings-reference
+  - https://code.claude.com/docs/en/settings
   - https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-branches-in-your-repository/renaming-a-branch
 ---
 
@@ -77,44 +78,55 @@ Remove AI-slop phrasing. Look for these patterns and rewrite them:
 - Bullet lists where every bullet has the same length and grammar.
 - Em-dashes used for dramatic effect.
 
-## Step 5: Handle attribution lines
+## Step 5: Leave out attribution lines
 
-Some pull requests carry lines that name the tool or the person who asked for the work. Keep these lines separate from the description. Do not rewrite them as part of the text.
+Attribution lines name the tool that made the change, the chat session, or the person who asked for the work. Leave them out by default. Add one only if the user asks for it, or if the repo's notes require it.
 
-Explain these lines to the user in plain words:
+Check these three places: the commit message, the pull request description, and the message for the merge commit. GitHub can fill the merge message from the commit messages or from the description, so a line that stays in one place can come back in the merge.
 
-| Line | Who adds it | How the user turns it off |
-|---|---|---|
-| Co-Authored-By trailer in a commit message | Claude Code | Set `attribution` with `commit` to an empty string in a Claude Code settings file. |
-| "Generated with Claude Code" line in a pull request | Claude Code | Set `attribution` with `pr` to an empty string in a Claude Code settings file. |
-| "Requested by" line and a hidden attribution comment | The project platform that runs the session | Ask the project to leave out the line. The project then removes it for that pull request. |
+| Do not add this line | Where it shows |
+|---|---|
+| `Co-Authored-By:` with the name of an AI tool | Commit and merge messages |
+| `Claude-Session:` and a link to the session | Commit and merge messages |
+| "Generated with Claude Code", or a link to the session | Pull request description |
+| "Requested by" and a link to the project | Pull request description |
 
-How to set the Claude Code lines:
+Rules:
 
-1. Open the settings file. For all of your projects, use `~/.claude/settings.json`. For one project, use `.claude/settings.json` in that project. For only your own copy, use `.claude/settings.local.json`.
+- Keep a `Co-Authored-By:` line that names a person. That person did part of the work.
+- Before you push, read the messages of your new commits. If one has a line from the table, remove the line. Do not rewrite commits that are already pushed, unless the user asks.
+- After you open the pull request, read its description again. A platform can add lines when it opens the pull request. If a line from the table is there, edit the description and remove only that line.
+- If the platform requires a line, keep it and tell the user which line it is and who adds it. An example is a hidden comment that a project platform uses to track the pull request.
+
+### Turn off the lines at the source
+
+This skill works only when an agent loads it. A setting stops the lines that Claude Code adds in each session that reads the setting. If the user asks how to stop the lines for good, explain these steps:
+
+1. Open the settings file. For all projects on one computer, use `~/.claude/settings.json`. For one project, use `.claude/settings.json` in that project. This file applies to everyone who uses the project.
 2. Add this block. Keep the other keys in the file.
 
    ```json
    {
      "attribution": {
        "commit": "",
-       "pr": ""
+       "pr": "",
+       "sessionUrl": false
      }
    }
    ```
 
 3. Save the file and start a new Claude Code session.
 
-Notes for the user:
+Set all three keys. `commit` and `pr` do not remove the session link. Only `sessionUrl` does. The older key `includeCoAuthoredBy` is deprecated.
 
-- The key `includeCoAuthoredBy` is deprecated. Use `attribution` instead.
-- A setting in a shared project file, `.claude/settings.json`, changes the lines for everyone who uses that project.
-- Some versions of Claude Code still add the Co-Authored-By trailer when `commit` is empty. If the trailer still appears, check the Claude Code version and report it.
-- When a user asks to remove a line from a pull request that is already open, edit the description and remove only that line. Keep the other lines.
+These settings have limits:
+
+- A cloud session does not read the settings files on the user's computer. A cloud session with two or more repos also ignores this block in each repo. In these sessions, put a rule in the repo's `CLAUDE.md` file or in the project's instructions. Claude Code puts such a rule before its own default lines.
+- The settings do not control the "Requested by" line, because the project platform adds it. To stop that line, put the rule in the project's instructions.
 
 ## Step 6: Show the result
 
 1. Show the title and the description to the user.
 2. Say which sections you used and why.
-3. Say which attribution lines stay, and which the user can remove.
+3. If an attribution line stays, say which line and why.
 4. Ask before you open or edit a pull request.
