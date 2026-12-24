@@ -13,7 +13,7 @@ The skills are in two groups. Install only the group that you need.
 | Plugin | Version | What it holds |
 |---|---|---|
 | `docs` | 0.3.0 | Skills that write, edit, and review documentation |
-| `dev` | 0.2.0 | Skills that help build and check code projects |
+| `dev` | 0.4.0 | Skills that help build and check code projects |
 
 ## Skills
 
@@ -27,6 +27,7 @@ The skills are in two groups. Install only the group that you need.
 | [docs-validate-code-samples](skills/docs/docs-validate-code-samples/SKILL.md) | `docs` | Checks code samples in docs pages. Written for Elastic's docs tool. Runs only when you call it by name. From Elastic. |
 | [docs-redirects](skills/docs/docs-redirects/SKILL.md) | `docs` | Adds redirects when pages move, change names, or are deleted. Written for Elastic's docs tool. Runs only when you call it by name. From Elastic. |
 | [precheck](skills/dev/precheck/SKILL.md) | `dev` | Reads a repo's CI workflows and runs the same checks on your computer before you push. |
+| [write-pull-request](skills/dev/write-pull-request/SKILL.md) | `dev` | Names a branch, and writes a pull request title and description that say what changed and why. |
 
 ## Install
 

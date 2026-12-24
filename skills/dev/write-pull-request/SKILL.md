@@ -1,13 +1,34 @@
 ---
 name: write-pull-request
-description: "Write or edit a pull request title and description at a high level: what changed and why, for a reader who did not write the change. Use when the user asks to write, rewrite, clean up, or check a pull request title or description, including one that an AI tool generated. Also use when the user asks how to handle attribution lines, such as the Requested by line or the Co-Authored-By trailer."
+description: "Name a git branch, and write or edit a pull request title and description, so that a reader who did not make the change knows what it is for. Use at the start of work, before you create or push a branch, and when the user asks for a branch name or a better one. Also use when the user asks to write, rewrite, clean up, or check a pull request title or description, including one that an AI tool generated, or asks how to handle attribution lines, such as the Requested by line or the Co-Authored-By trailer."
 sources:
   - https://code.claude.com/docs/en/settings-reference
+  - https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-branches-in-your-repository/renaming-a-branch
 ---
 
 # Write a pull request
 
-This skill helps you write a pull request title and description. A good description tells a reader what changed and why. It does not repeat the steps you took to make the change.
+This skill helps you name a branch and write a pull request title and description. A good description tells a reader what changed and why. It does not repeat the steps you took to make the change.
+
+If you only need a branch name, do the next section and stop. If the branch already has a good name, start at Step 1.
+
+## Before you start work: Name the branch
+
+A person must know what a branch is for from its name alone, in a list of branches.
+
+1. Read the repo's notes, such as `AGENTS.md` or `CONTRIBUTING.md`, for a branch naming rule. If there is a rule, follow it and skip the next step.
+2. Use the form `<type>/<short-description>`:
+   - For the type, use `docs`, `feat`, `fix`, or `chore`. Use `chore` for upkeep, such as settings and dependencies.
+   - For the description, use two to five lowercase words with hyphens. Start with a verb and name the result.
+3. Leave out random codes, dates, session names, and the name of the AI tool.
+4. If the tool or the platform gave you a default name, such as `claude/project-thread-9ruxzo`, make a branch with a clear name before the first push. If you are not permitted to push to a different branch, keep the default name and tell the user.
+
+| Do not use | Use |
+|---|---|
+| `claude/project-thread-9ruxzo` | `docs/add-openapi-spec` |
+| `patch-1` | `fix/broken-footer-link` |
+
+Do not rename a branch that has an open pull request, because the rename closes the pull request. Do not rename a branch that another person or an automated job uses.
 
 ## Step 1: Read the change
 
