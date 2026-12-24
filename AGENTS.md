@@ -42,3 +42,8 @@ These rules keep each skill portable to other agents and ready to serve over MCP
 python3 scripts/check_skills.py
 vale sync && vale README.md AGENTS.md skills
 ```
+
+## Branches
+
+- Before you create or push any git branch, run the `dev:write-pull-request` skill.
+- Give the branch a readable name, such as `docs/add-openapi-spec`. Never use a default name such as `claude/project-thread-…`.
