@@ -2,6 +2,10 @@
 
 Each plugin has its own version. The versions follow [SemVer](https://semver.org/).
 
+## docs 0.5.0 (2026-12-27)
+
+- docs: Add project-story. It writes or checks a project story page for a portfolio site, and the card that links to it. It gives one design for the page (labels, Problem, Solution, Outcome, See the Work) and one for the card (one link, with an arrow that shows where the link goes).
+
 ## dev 0.4.0 (2026-12-24)
 
 - dev: Add branch naming to write-pull-request. The skill now gives a branch a clear name, such as `docs/add-openapi-spec`, before work starts. It replaces default names that end in a random code.
